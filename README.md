@@ -1,14 +1,43 @@
-# EduRegister — Student Registration System
+<div align="center">
 
-A web-based student registration system with role-based authentication and administrative management. EduRegister centralizes course registration, student access, and administrative review through a responsive full-stack application.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:4338CA,100:7C3AED&height=210&section=header&text=EduRegister&fontSize=62&fontColor=FFFFFF&fontAlignY=38&desc=Student%20Registration%20System&descAlignY=62&descSize=19" width="100%" alt="EduRegister — Student Registration System" />
 
-![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-Build-646CFF?logo=vite&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=node.js&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white) ![Status](https://img.shields.io/badge/Deployment-In%20progress-orange)
+### A simpler registration experience. A clearer administrative workflow.
 
-## Overview
+A full-stack academic platform designed to connect students, courses and administrators through one responsive interface.
+
+[![Repository](https://img.shields.io/badge/Explore-Repository-0F172A?style=for-the-badge&logo=github)](https://github.com/bishwas-kunal/student-registration-system) ![Deployment](https://img.shields.io/badge/Railway-Deployment%20in%20progress-635BFF?style=for-the-badge&logo=railway)
+
+[Overview](#01--product-overview) · [Experience](#02--user-experience) · [Architecture](#04--system-architecture) · [Setup](#06--getting-started) · [Deployment](#08--deployment-on-railway)
+
+</div>
+
+---
+
+## 01 / Product overview
 
 EduRegister replaces manual registration workflows with a centralized web application. Students can register and track their applications, while administrators can review registrations and manage their status. The project demonstrates full-stack development, relational database design, REST API integration, and role-based access control.
 
-## Features
+## 02 / User experience
+
+**Design intent:** reduce registration friction for students and give administrators a clear view of pending decisions. The following describes the product's intended experience, not a formal usability research study.
+
+| Design principle | Application |
+| :--- | :--- |
+| Clarity | Distinct student and administrator workflows |
+| Feedback | Registration status and dashboard counters |
+| Efficiency | Search, filtering and centralized review |
+| Responsiveness | Layouts designed for different screen sizes |
+
+### User journeys
+
+```mermaid
+flowchart LR
+    A[Student sign in] --> B[Select course] --> C[Submit registration] --> D[Track status]
+    E[Admin sign in] --> F[Review dashboard] --> G[Search or filter] --> H[Approve or reject]
+```
+
+### Feature matrix
 
 | Student | Administrator |
 | --- | --- |
@@ -20,7 +49,19 @@ EduRegister replaces manual registration workflows with a centralized web applic
 
 Additional capabilities include responsive layouts, JWT-based authentication, bcryptjs password hashing, and persistent relational storage.
 
-## Technology Stack
+## 03 / Technology stack
+
+<div align="center">
+
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-222222?style=for-the-badge&logo=express)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-312E81?style=for-the-badge&logo=jsonwebtokens)
+
+</div>
 
 | Layer | Technologies |
 | --- | --- |
@@ -31,7 +72,7 @@ Additional capabilities include responsive layouts, JWT-based authentication, bc
 | Version control | Git, GitHub |
 | Deployment target | Railway |
 
-## System Architecture
+## 04 / System architecture
 
 ```mermaid
 flowchart TD
@@ -43,7 +84,7 @@ flowchart TD
 
 The application follows a three-tier architecture. The frontend handles presentation, the backend handles business logic and access control, and MySQL stores application records.
 
-## Database Design
+### Data model
 
 Local database: `student_registration_db`.
 
@@ -55,7 +96,7 @@ Local database: `student_registration_db`.
 
 The schema contains three tables, verified during the local schema export. Use the project's actual schema or migration scripts as the source of truth for columns, constraints, and relationships.
 
-## Repository Structure
+## 05 / Repository structure
 
 ```text
 student-registration-system/
@@ -65,7 +106,7 @@ student-registration-system/
 └── README.md
 ```
 
-## Getting Started
+## 06 / Getting started
 
 ### Prerequisites
 
@@ -133,7 +174,7 @@ On Windows PowerShell, use `npm.cmd` instead of `npm` if script execution policy
 
 The project has previously used `scripts/seed-admin.js` with temporary `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` environment variables. Locate the script in the backend and run it from its expected working directory after configuring the database. Use a unique strong password, and remove temporary credentials after initialization. Initialize required course records using the project's approved seed procedure.
 
-## Build and Testing
+## 07 / Quality and validation
 
 ```bash
 npm --prefix frontend run build
@@ -150,7 +191,7 @@ Previous local verification covered:
 
 These are previously reported local checks, not a current CI certification. Production HTTPS, cross-browser compatibility, accessibility, and deployed end-to-end workflows still require verification.
 
-## Deployment on Railway
+## 08 / Deployment on Railway
 
 The intended deployment uses one Railway project with three components:
 
@@ -170,9 +211,11 @@ flowchart LR
 6. Configure the production API base URL and backend CORS origin according to the actual application configuration.
 7. Initialize required demo data securely and verify all workflows over HTTPS.
 
-**Deployment status:** MySQL has been provisioned, the local schema has been exported, and source code has been pushed to GitHub. Database import and live application deployment are not yet confirmed. No live demo URL is published here until verified.
+**Deployment status:** MySQL has been provisioned, the local schema has been exported, and source code has been pushed to GitHub. Database import and live application deployment are not yet confirmed. No public URL has been verified. The local preview is available at [localhost:5173](http://localhost:5173) when the application is running.
 
-## Security and Privacy
+<!-- Replace this comment with the verified Railway frontend URL when available. -->
+
+## 09 / Security and privacy
 
 - Keep `.env` files, credentials, private keys, and personal student records out of Git.
 - Use strong JWT secrets and enforce authorization on the server.
@@ -180,13 +223,13 @@ flowchart LR
 - Verify parameterized queries, input validation, rate limiting, and backup/restore procedures before institutional use.
 - Use fictional records for public demonstrations.
 
-## Future Improvements
+## 10 / Roadmap
 
 - Complete Railway deployment and production smoke testing.
 - Expand cross-browser and accessibility verification.
 - Establish automated testing and database backup procedures.
 
-## Author
+## 11 / About the developer
 
 **Kunal** — Student developer  
 GitHub: [@bishwas-kunal](https://github.com/bishwas-kunal)
@@ -194,3 +237,13 @@ GitHub: [@bishwas-kunal](https://github.com/bishwas-kunal)
 ---
 
 EduRegister is an academic full-stack project demonstrating digital student registration and administrative management.
+
+<div align="center">
+
+**Designed for clarity. Built for practical academic workflows.**
+
+[![GitHub](https://img.shields.io/badge/Kunal-GitHub-0F172A?style=for-the-badge&logo=github)](https://github.com/bishwas-kunal)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,100:7C3AED&height=100&section=footer" width="100%" alt="" />
+
+</div>
