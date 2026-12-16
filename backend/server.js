@@ -1,5 +1,6 @@
 import { admissions } from './admissions.js';
 import express from 'express';
+import { fileURLToPath } from 'node:url';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { rateLimit } from 'express-rate-limit';
@@ -12,6 +13,7 @@ app.use(helmet());
 app.use(express.json({ limit: '32kb' }));
 app.use(cookieParser());
 const secure = process.env.NODE_ENV === 'production';
+if (secure && process.env.RAILWAY_ENVIRONMENT_ID) app.set('trust proxy', 1);
 if (secure && (!process.env.APP_ORIGIN || !process.env.APP_ORIGIN.startsWith('https://'))) throw new Error('APP_ORIGIN must be an HTTPS origin in production');
 const cookie = { httpOnly: true, sameSite: 'strict', secure, path: '/', maxAge: 8 * 60 * 60 * 1000 };
 const auth = (role) => (req, res, next) => {
@@ -47,6 +49,7 @@ admissions(app, auth);
 app.get('/api/admin/registrations',auth('admin'),wrap(async(req,res)=>{const [rows]=await db.query('SELECT r.*,u.name,u.email,c.course_name,c.department FROM registrations r JOIN users u ON u.id=r.user_id JOIN courses c ON c.id=r.course_id ORDER BY r.created_at DESC');res.json(rows);}));
 
 app.use((err,req,res,next)=>{if (err.httpStatus) return res.status(err.httpStatus).json({error:err.message}); if(err.code==='ER_NO_REFERENCED_ROW_2') return res.status(400).json({error:'Invalid course'}); console.error('Request failed:',err.code || err.message);res.status(500).json({error:'Server error'});});
+if (secure) app.use(express.static(fileURLToPath(new URL('../frontend/dist/', import.meta.url))));
 if (!process.env.JWT_SECRET || !process.env.DB_NAME) throw new Error('Required environment configuration is missing');
 const port = Number(process.env.PORT || 5000);
 try { await db.query('SELECT 1'); app.listen(port,()=>console.log(`Server running on port ${port}`)); } catch(e) { console.error('Database connection failed:',e.code || e.message); process.exitCode=1; await db.end(); }
