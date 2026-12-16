@@ -1,0 +1,16 @@
+# EduRegister
+
+> University admissions portal for student course applications and administrator review.
+
+## Public pages
+
+- [Admissions](/): Create a student account or sign in.
+- [Student signup](/#signup): Register using a full name, email and password.
+- [Student login](/#login): Return to an existing student account.
+
+## Application process
+
+Each student can apply for one course. After submission, the dashboard shows the application's status and any review remarks. Authorized administrators search applications and record approval or rejection. Individual accounts, applications and decisions are private.
+
+- [Course catalogue](/#courses): Browse courses by department, view the current admission window and choose a course before signing in.
+- Students can save a private draft, review their application before submitting, print a receipt and read recorded decision history.
