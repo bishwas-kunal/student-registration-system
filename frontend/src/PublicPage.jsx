@@ -30,7 +30,7 @@ export function PublicPage({ page, navigate, submitAuth, busy }) {
   return <main ref={root} className="public-page">
     <div className="spread">
       {home ? <section className="intro">
-        <p className="eyebrow">University admissions</p>
+
         <h1>Your course<br/>starts <em>here.</em></h1>
         <p className="lede">Choose your course, submit your application and follow the admissions decision in your student portal.</p>
         <div className="actions"><button className="primary" onClick={() => navigate('signup')}>Get started <span aria-hidden="true">↗</span></button><button className="text-button" onClick={() => navigate('courses')}>Explore courses</button></div>
@@ -45,9 +45,8 @@ export function PublicPage({ page, navigate, submitAuth, busy }) {
         </form>
         {!admin && <button className="text-button" onClick={() => navigate(signup ? 'login' : 'signup')}>{signup ? 'Already have an account? Sign in' : 'New student? Create an account'}</button>}
       </section>}
-      <figure className="plate" ref={artwork}><img src="/folded-paper.webp" width="900" height="750" fetchPriority="high" alt=""/><figcaption>Study in folded paper</figcaption></figure>
+      <figure className="plate" ref={artwork}>{home ? <img className="campus-photo" src="/campus.png" width="735" height="980" fetchPriority="high" alt="College building with a garden and pathway"/> : <><img src="/folded-paper.webp" width="900" height="750" fetchPriority="high" alt=""/><figcaption>Study in folded paper</figcaption></>}</figure>
     </div>
     {home && <ol className="steps">{steps.map(([title, detail], i) => <li key={title}><i>0{i+1}</i><div><h2>{title}</h2><p>{detail}</p></div></li>)}</ol>}
   </main>
 }
-

@@ -20,3 +20,6 @@ h1,h2{font-family:var(--serif);font-weight:400}.intro h1{font-size:clamp(70px,8.
 .catalogue li{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:18px 0}.catalogue h2{font:32px var(--serif)}.catalogue select{display:block;border:1px solid var(--line);padding:8px}.portal dt{font-weight:600}.portal dd{margin:0 0 12px}.application-grid,.cycle-settings form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.portal input.sort-toggle{display:inline;width:auto}.portal section button:disabled{opacity:.55}.portal .receipt{max-width:46rem}
 @media(max-width:640px){.application-grid,.cycle-settings form{grid-template-columns:1fr}}
 @media print{.mast,.portal aside,.no-print,[data-rht-toaster]{display:none!important}.portal{display:block;padding:0}.receipt{color:black;background:white}.receipt dl{break-inside:avoid}}
+
+.plate .campus-photo{height:100%;min-height:420px;object-fit:cover;object-position:center}
+@media(max-width:760px){.plate .campus-photo{height:auto;min-height:0;max-height:none;object-fit:contain}}
