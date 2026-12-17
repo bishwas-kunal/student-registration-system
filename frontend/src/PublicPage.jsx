@@ -27,7 +27,7 @@ export function PublicPage({ page, navigate, submitAuth, busy }) {
     media.addEventListener('change', stop)
     return () => { clearTimeout(timer); stop(); media.removeEventListener('change', stop) }
   }, [home])
-  return <main ref={root} className="public-page">
+  return <><main ref={root} className="public-page">
     <div className="spread">
       {home ? <section className="intro">
 
@@ -49,4 +49,6 @@ export function PublicPage({ page, navigate, submitAuth, busy }) {
     </div>
     {home && <ol className="steps">{steps.map(([title, detail], i) => <li key={title}><i>0{i+1}</i><div><h2>{title}</h2><p>{detail}</p></div></li>)}</ol>}
   </main>
+  {home && <footer className="site-footer"><div><p className="footer-name">EduRegister</p><p>Apply for your course and follow your application.</p></div><nav aria-label="Footer navigation"><button onClick={() => navigate('courses')}>Explore courses</button><button onClick={() => navigate('login')}>Student login</button><button onClick={() => navigate('admin-login')}>Admin login</button></nav></footer>}
+  </>
 }
